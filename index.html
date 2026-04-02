@@ -1,0 +1,612 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no">
+  <title>💖 Will You Be My Valentine? 💖</title>
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      user-select: none; /* avoid accidental text selection while playing */
+    }
+
+    body {
+      min-height: 100vh;
+      background: linear-gradient(145deg, #ffdde1 0%, #ee9ca7 100%);
+      font-family: 'Segoe UI', 'Poppins', 'Quicksand', 'Dancing Script', cursive, sans-serif;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      padding: 1.5rem;
+      position: relative;
+      overflow-x: hidden;
+    }
+
+    /* floating hearts background */
+    .bg-hearts {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+      z-index: 0;
+    }
+
+    .bg-heart {
+      position: absolute;
+      color: rgba(255, 80, 120, 0.25);
+      font-size: 2rem;
+      animation: floatHeart 12s infinite linear;
+      user-select: none;
+      pointer-events: none;
+    }
+
+    @keyframes floatHeart {
+      0% {
+        transform: translateY(100vh) rotate(0deg);
+        opacity: 0.4;
+      }
+      100% {
+        transform: translateY(-20vh) rotate(360deg);
+        opacity: 0;
+      }
+    }
+
+    /* main card container */
+    .valentine-card {
+      position: relative;
+      z-index: 10;
+      max-width: 650px;
+      width: 100%;
+      background: rgba(255, 255, 255, 0.94);
+      backdrop-filter: blur(2px);
+      border-radius: 4rem 3rem 4rem 3rem;
+      box-shadow: 0 25px 45px rgba(0, 0, 0, 0.2), 0 0 0 8px #fff5f5, 0 0 0 12px #ffb7c5;
+      padding: 2rem 2rem 2.8rem;
+      transition: all 0.3s ease;
+      text-align: center;
+    }
+
+    /* heart header animation */
+    .heart-header {
+      display: flex;
+      justify-content: center;
+      gap: 12px;
+      font-size: 3.5rem;
+      margin-bottom: 0.5rem;
+      animation: pulseHeart 1.6s infinite ease;
+    }
+
+    @keyframes pulseHeart {
+      0% { transform: scale(0.95); text-shadow: 0 0 0px #ff3366; }
+      70% { transform: scale(1.1); text-shadow: 0 0 10px #ff3366; }
+      100% { transform: scale(0.95); text-shadow: 0 0 0px #ff3366; }
+    }
+
+    h1 {
+      font-family: 'Dancing Script', cursive;
+      font-size: 2.5rem;
+      color: #c52a4b;
+      margin: 0.2rem 0 0.2rem;
+      text-shadow: 3px 3px 0 #ffe0e7;
+    }
+
+    .sub {
+      color: #e6738b;
+      font-weight: 600;
+      margin-bottom: 2rem;
+      border-bottom: 2px dashed #ffb7c5;
+      display: inline-block;
+      padding-bottom: 6px;
+      font-size: 1.1rem;
+    }
+
+    /* main question area */
+    .question-container {
+      margin: 2rem 0 2rem;
+      background: #fff8f9;
+      border-radius: 70px;
+      padding: 1.8rem 1.5rem;
+      box-shadow: 0 12px 20px rgba(198, 65, 92, 0.2);
+      transition: transform 0.2s;
+    }
+
+    .question-text {
+      font-size: 1.9rem;
+      font-weight: 800;
+      color: #9e2e4a;
+      margin-bottom: 1.8rem;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 15px;
+      flex-wrap: wrap;
+    }
+
+    .question-text span {
+      font-size: 2.4rem;
+    }
+
+    .button-group {
+      display: flex;
+      justify-content: center;
+      gap: 2.5rem;
+      flex-wrap: wrap;
+      align-items: center;
+      position: relative;
+      min-height: 85px;
+    }
+
+    /* YES button (lovely style) */
+    .yes-btn {
+      background: #ff5e7e;
+      border: none;
+      padding: 0.9rem 2.2rem;
+      font-size: 1.4rem;
+      font-weight: bold;
+      border-radius: 60px;
+      color: white;
+      cursor: pointer;
+      transition: 0.2s;
+      box-shadow: 0 5px 0 #9e2a45;
+      font-family: inherit;
+      letter-spacing: 1px;
+    }
+
+    .yes-btn:hover {
+      background: #ff3b62;
+      transform: translateY(-2px);
+      box-shadow: 0 7px 0 #9e2a45;
+    }
+
+    .yes-btn:active {
+      transform: translateY(2px);
+      box-shadow: 0 2px 0 #9e2a45;
+    }
+
+    /* THE HOVERING NO BUTTON — magic fleeing button! */
+    .no-btn {
+      background: #b0b0b0;
+      border: none;
+      padding: 0.9rem 2rem;
+      font-size: 1.4rem;
+      font-weight: bold;
+      border-radius: 60px;
+      color: #3a2a2a;
+      cursor: pointer;
+      transition: transform 0.2s cubic-bezier(0.34, 1.2, 0.8, 1), background 0.1s;
+      box-shadow: 0 5px 0 #6e5e5e;
+      font-family: inherit;
+      display: inline-block;
+      will-change: transform;
+    }
+
+    .no-btn:hover {
+      background: #9a9a9a;
+    }
+
+    /* result message area */
+    .result-message {
+      margin-top: 2rem;
+      font-size: 1.25rem;
+      font-weight: 600;
+      background: #ffe6ec;
+      border-radius: 50px;
+      padding: 0.9rem;
+      color: #b33b5c;
+      transition: all 0.3s;
+      min-height: 85px;
+    }
+
+    .final-surprise {
+      margin-top: 1.8rem;
+      font-size: 1.7rem;
+      font-weight: bold;
+      background: #ffd9e2;
+      border-radius: 50px;
+      padding: 1.2rem;
+      display: none;
+      animation: fadePop 0.6s ease;
+    }
+
+    @keyframes fadePop {
+      0% { opacity: 0; transform: scale(0.9);}
+      100% { opacity: 1; transform: scale(1);}
+    }
+
+    .show-final {
+      display: block;
+    }
+
+    button:disabled {
+      opacity: 0.7;
+      cursor: default;
+      transform: none !important;
+    }
+
+    footer {
+      margin-top: 1.5rem;
+      font-size: 0.85rem;
+      color: #c98497;
+    }
+
+    /* responsive */
+    @media (max-width: 550px) {
+      .valentine-card {
+        padding: 1.5rem;
+      }
+      .question-text {
+        font-size: 1.5rem;
+      }
+      .yes-btn, .no-btn {
+        padding: 0.6rem 1.5rem;
+        font-size: 1.2rem;
+      }
+      h1 {
+        font-size: 2rem;
+      }
+      .heart-header {
+        font-size: 2.8rem;
+      }
+      .button-group {
+        gap: 1.5rem;
+      }
+    }
+
+    /* playful cursor */
+    body, button {
+      cursor: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" width="24" height="27" viewBox="0 0 24 24"><path fill="%23ff4d6d" d="M12,21.35L10.55,20.03C5.4,15.36 2,12.27 2,8.5 2,5.41 4.42,3 7.5,3c1.74,0 3.41.81 4.5,2.08C13.09,3.81 14.76,3 16.5,3 19.58,3 22,5.41 22,8.5c0,3.77-3.4,6.86-8.55,11.54L12,21.35Z"/></svg>') 12 24, auto;
+    }
+
+    .heart-burst {
+      position: fixed;
+      pointer-events: none;
+      z-index: 1000;
+    }
+  </style>
+</head>
+<body>
+
+<div class="bg-hearts" id="bgHearts"></div>
+
+<div class="valentine-card">
+  <div class="heart-header">
+    <span>❤️</span><span>💖</span><span>💗</span><span>❤️‍🔥</span>
+  </div>
+  <h1>My Love, My Heart</h1>
+  <div class="sub">✨ a question that means everything ✨</div>
+
+  <div class="question-container" id="questionContainer">
+    <div class="question-text">
+      <span>🌹</span> Will you be my Valentine? <span>💌</span>
+    </div>
+    <div class="button-group" id="buttonGroup">
+      <button class="yes-btn" id="yesButton">💝 YES! 💝</button>
+      <button class="no-btn" id="noButton">❌ No ❌</button>
+    </div>
+  </div>
+
+  <div class="result-message" id="resultMsg">
+    💖 Hover over the "No" button... it magically runs away! 💖
+  </div>
+  <div class="final-surprise" id="finalSurprise">
+    💘 YAY! You said YES! You've made me the happiest person in the world! 💘
+    <div style="font-size: 2.5rem; margin-top: 12px;">❤️❤️❤️</div>
+    <div style="font-size: 1rem; margin-top: 8px;">I love you, Valentine! 💕</div>
+  </div>
+  <footer>💕 go ahead — try to click "No" if you can! (spoiler: it won't stay still) 💕</footer>
+</div>
+
+<script>
+  // ----- STATE -----
+  let answered = false;         // true if user clicked YES
+  let noButtonFleeActive = true; // flee behavior active until answered
+
+  // DOM elements
+  const yesBtn = document.getElementById('yesButton');
+  const noBtn = document.getElementById('noButton');
+  const buttonGroup = document.getElementById('buttonGroup');
+  const resultMsgDiv = document.getElementById('resultMsg');
+  const finalSurpriseDiv = document.getElementById('finalSurprise');
+  const questionContainer = document.getElementById('questionContainer');
+
+  // ----- FLOATING HEARTS (background) -----
+  function createFloatingHearts() {
+    const heartsContainer = document.getElementById('bgHearts');
+    const heartCount = 45;
+    for (let i = 0; i < heartCount; i++) {
+      const heart = document.createElement('div');
+      heart.classList.add('bg-heart');
+      heart.innerHTML = ['❤️', '💖', '💗', '💘', '💕', '💓', '💝', '❤️‍🔥'][Math.floor(Math.random() * 8)];
+      const size = Math.random() * 2 + 1.2; // rem
+      heart.style.fontSize = `${size}rem`;
+      heart.style.left = `${Math.random() * 100}%`;
+      heart.style.animationDuration = `${Math.random() * 10 + 6}s`;
+      heart.style.animationDelay = `${Math.random() * 10}s`;
+      heart.style.opacity = Math.random() * 0.5 + 0.1;
+      heartsContainer.appendChild(heart);
+    }
+  }
+
+  // ----- FLEE BEHAVIOR for NO BUTTON (magical hovering effect) -----
+  // This makes the No button jump to a random position inside the button group every time the mouse hovers over it.
+  // It also "runs away" when you try to click it, making it nearly impossible to click.
+  let fleeTimeout = null;
+  
+  function makeNoButtonFlee() {
+    if (!noBtn || answered) return;
+    if (!buttonGroup) return;
+    
+    // Get container dimensions
+    const containerRect = buttonGroup.getBoundingClientRect();
+    const btnRect = noBtn.getBoundingClientRect();
+    
+    // Calculate safe boundaries so the button stays mostly within the button-group visible area
+    // We want it to move but not disappear outside the card. Use relative offset within parent.
+    // Maximum horizontal shift: 70% of container width minus button width
+    let maxShiftX = (containerRect.width - btnRect.width) * 0.7;
+    let maxShiftY = (containerRect.height - btnRect.height) * 0.6;
+    
+    // Ensure we have at least some movement range
+    maxShiftX = Math.max(maxShiftX, 40);
+    maxShiftY = Math.max(maxShiftY, 30);
+    
+    // Random offsets (can be negative or positive)
+    let shiftX = (Math.random() - 0.5) * maxShiftX * 1.2;
+    let shiftY = (Math.random() - 0.5) * maxShiftY * 1.2;
+    
+    // Clamp to reasonable bounds to keep button accessible but tricky
+    shiftX = Math.min(Math.max(shiftX, -maxShiftX), maxShiftX);
+    shiftY = Math.min(Math.max(shiftY, -maxShiftY), maxShiftY);
+    
+    // Apply transform to make it "run away"
+    noBtn.style.transform = `translate(${shiftX}px, ${shiftY}px)`;
+    noBtn.style.transition = 'transform 0.2s cubic-bezier(0.34, 1.3, 0.8, 1)';
+    
+    // Also add a little "angry" or teasing color flash
+    noBtn.style.backgroundColor = '#c97e7e';
+    setTimeout(() => {
+      if (noBtn && !answered) noBtn.style.backgroundColor = '#b0b0b0';
+    }, 150);
+  }
+  
+  function resetNoButtonPosition() {
+    if (noBtn && !answered) {
+      noBtn.style.transform = '';
+      noBtn.style.transition = 'transform 0.15s ease';
+    }
+  }
+  
+  // Attach flee events only if not answered
+  function bindFleeEvents() {
+    if (!noBtn) return;
+    // Remove previous listeners to avoid duplicates (using named handlers or just remove and add)
+    // We'll use a fresh approach
+    const fleeHandler = () => {
+      if (!answered && noButtonFleeActive) {
+        makeNoButtonFlee();
+      }
+    };
+    const resetHandler = () => {
+      if (!answered && noButtonFleeActive) {
+        // reset after a tiny delay, but only if mouse leaves the button group entirely
+        // we'll reset on mouseleave of buttonGroup
+      }
+    };
+    noBtn.removeEventListener('mouseenter', fleeHandler);
+    noBtn.removeEventListener('mouseleave', resetHandler);
+    noBtn.addEventListener('mouseenter', fleeHandler);
+    // Also reset when mouse leaves the button group so it doesn't stay shifted forever
+    if (buttonGroup) {
+      const groupReset = () => {
+        if (!answered) resetNoButtonPosition();
+      };
+      buttonGroup.removeEventListener('mouseleave', groupReset);
+      buttonGroup.addEventListener('mouseleave', groupReset);
+    }
+  }
+  
+  // ----- YES BUTTON ACTION -----
+  function onYesClick() {
+    if (answered) return;
+    answered = true;
+    noButtonFleeActive = false;
+    
+    // Disable both buttons visually and functionally
+    yesBtn.disabled = true;
+    noBtn.disabled = true;
+    yesBtn.style.opacity = '0.8';
+    noBtn.style.opacity = '0.6';
+    noBtn.style.cursor = 'default';
+    // reset no button position and remove flee ability
+    resetNoButtonPosition();
+    noBtn.style.transform = '';
+    
+    // Update result message
+    resultMsgDiv.innerHTML = "🎉💖 YES! You've made my heart explode with happiness! 💖🎉<br> Now look at the beautiful surprise! ✨";
+    
+    // Show final surprise with animation
+    finalSurpriseDiv.classList.add('show-final');
+    
+    // Create joyful heart explosion
+    createJoyBurst();
+    
+    // Also create confetti-like hearts all over
+    createHeartConfetti();
+    
+    // Extra: change background slightly
+    document.body.style.background = "linear-gradient(145deg, #ffc0cb, #ff85a1)";
+  }
+  
+  // ----- NO BUTTON CLICK (teasing & funny) -----
+  function onNoClick(e) {
+    if (answered) return;
+    e.stopPropagation();
+    // Playful message: No button tries to be mean but it's impossible to click
+    resultMsgDiv.innerHTML = "😜 Haha! Nice try! But the 'No' button has a mind of its own... 💨<br> 💘 You can't say no to love! Come on, click YES! 💘";
+    // Shake the question container playfully
+    if (questionContainer) {
+      questionContainer.style.animation = 'shake 0.5s ease';
+      setTimeout(() => {
+        if (questionContainer) questionContainer.style.animation = '';
+      }, 500);
+    }
+    // Make no button extra flee immediately when clicked
+    makeNoButtonFlee();
+    // Also generate a sad but funny floating heart message
+    const teaseMsg = document.createElement('div');
+    teaseMsg.innerText = '💔❌ Nope! ❌💔';
+    teaseMsg.style.position = 'fixed';
+    teaseMsg.style.left = (e.clientX - 40) + 'px';
+    teaseMsg.style.top = (e.clientY - 30) + 'px';
+    teaseMsg.style.fontSize = '1.4rem';
+    teaseMsg.style.fontWeight = 'bold';
+    teaseMsg.style.color = '#c92a4a';
+    teaseMsg.style.backgroundColor = '#fff0f3';
+    teaseMsg.style.padding = '6px 12px';
+    teaseMsg.style.borderRadius = '40px';
+    teaseMsg.style.pointerEvents = 'none';
+    teaseMsg.style.zIndex = '2000';
+    teaseMsg.style.boxShadow = '0 2px 12px rgba(0,0,0,0.2)';
+    teaseMsg.style.whiteSpace = 'nowrap';
+    document.body.appendChild(teaseMsg);
+    setTimeout(() => teaseMsg.remove(), 800);
+  }
+  
+  // ---- HELPER: heart burst effect ----
+  function createJoyBurst() {
+    const burstContainer = document.createElement('div');
+    burstContainer.style.position = 'fixed';
+    burstContainer.style.top = '0';
+    burstContainer.style.left = '0';
+    burstContainer.style.width = '100%';
+    burstContainer.style.height = '100%';
+    burstContainer.style.pointerEvents = 'none';
+    burstContainer.style.zIndex = '999';
+    document.body.appendChild(burstContainer);
+    
+    const rect = yesBtn.getBoundingClientRect();
+    const centerX = rect.left + rect.width / 2;
+    const centerY = rect.top + rect.height / 2;
+    
+    for (let i = 0; i < 40; i++) {
+      const heartEl = document.createElement('div');
+      heartEl.innerHTML = ['❤️', '💖', '💗', '💘', '💕', '💓', '💝', '✨'][Math.floor(Math.random() * 8)];
+      heartEl.style.position = 'absolute';
+      heartEl.style.left = centerX + (Math.random() - 0.5) * 60 + 'px';
+      heartEl.style.top = centerY + (Math.random() - 0.5) * 50 + 'px';
+      heartEl.style.fontSize = Math.random() * 26 + 18 + 'px';
+      heartEl.style.opacity = '1';
+      heartEl.style.transition = 'all 1s ease-out';
+      heartEl.style.pointerEvents = 'none';
+      burstContainer.appendChild(heartEl);
+      
+      setTimeout(() => {
+        heartEl.style.transform = `translate(${(Math.random() - 0.5) * 180}px, ${Math.random() * -150 - 50}px) rotate(${Math.random() * 60}deg)`;
+        heartEl.style.opacity = '0';
+      }, 10);
+    }
+    setTimeout(() => burstContainer.remove(), 1200);
+  }
+  
+  function createHeartConfetti() {
+    const confettiDiv = document.createElement('div');
+    confettiDiv.style.position = 'fixed';
+    confettiDiv.style.top = '0';
+    confettiDiv.style.left = '0';
+    confettiDiv.style.width = '100%';
+    confettiDiv.style.height = '100%';
+    confettiDiv.style.pointerEvents = 'none';
+    confettiDiv.style.zIndex = '1000';
+    document.body.appendChild(confettiDiv);
+    
+    for (let i = 0; i < 100; i++) {
+      const particle = document.createElement('div');
+      particle.innerHTML = ['❤️', '💖', '💗', '💘', '💕', '🎉', '💝'][Math.floor(Math.random() * 7)];
+      particle.style.position = 'absolute';
+      particle.style.left = Math.random() * 100 + '%';
+      particle.style.top = '-30px';
+      particle.style.fontSize = Math.random() * 24 + 12 + 'px';
+      particle.style.opacity = Math.random() * 0.9 + 0.4;
+      particle.style.animation = `fallHeart ${Math.random() * 2 + 1.5}s linear forwards`;
+      particle.style.pointerEvents = 'none';
+      confettiDiv.appendChild(particle);
+    }
+    
+    // add keyframes dynamically if not exists
+    if (!document.querySelector('#dynamicFallKeyframe')) {
+      const styleSheet = document.createElement('style');
+      styleSheet.id = 'dynamicFallKeyframe';
+      styleSheet.textContent = `
+        @keyframes fallHeart {
+          0% { transform: translateY(0) rotate(0deg); opacity: 1; }
+          100% { transform: translateY(100vh) rotate(360deg); opacity: 0; }
+        }
+      `;
+      document.head.appendChild(styleSheet);
+    }
+    
+    setTimeout(() => confettiDiv.remove(), 2500);
+  }
+  
+  // Shake animation keyframes (already defined in CSS, but ensure)
+  function addShakeKeyframes() {
+    if (!document.querySelector('#shakeKeyframeStyle')) {
+      const shakeStyle = document.createElement('style');
+      shakeStyle.id = 'shakeKeyframeStyle';
+      shakeStyle.textContent = `
+        @keyframes shake {
+          0% { transform: translate(1px, 1px) rotate(0deg); }
+          20% { transform: translate(-2px, 0px) rotate(1deg); }
+          40% { transform: translate(2px, -1px) rotate(0deg); }
+          60% { transform: translate(-1px, 2px) rotate(1deg); }
+          80% { transform: translate(1px, -1px) rotate(0deg); }
+          100% { transform: translate(0,0) rotate(0); }
+        }
+      `;
+      document.head.appendChild(shakeStyle);
+    }
+  }
+  
+  // ---- Additional teasing when hovering "No" before any answer (already covered by flee) ----
+  // Also we want the no button to be extra mischievous: if the user tries to approach it from edges, it runs.
+  // We'll also make the no button reposition on window resize to avoid stuck transforms (optional)
+  function handleResize() {
+    if (!answered && noBtn) {
+      resetNoButtonPosition();
+    }
+  }
+  
+  // ----- INITIALIZE EVERYTHING -----
+  function init() {
+    createFloatingHearts();
+    addShakeKeyframes();
+    
+    // Attach event listeners
+    yesBtn.addEventListener('click', onYesClick);
+    noBtn.addEventListener('click', onNoClick);
+    
+    // Activate flee behavior (no button runs away from mouse)
+    bindFleeEvents();
+    
+    // Additional safety: reset position if user moves away
+    window.addEventListener('resize', handleResize);
+    
+    // initial random flee for fun after 1 second? not necessary but cute
+    setTimeout(() => {
+      if (!answered && noBtn) {
+        // slight initial tease
+        makeNoButtonFlee();
+        setTimeout(() => resetNoButtonPosition(), 600);
+      }
+    }, 800);
+  }
+  
+  // call init
+  init();
+</script>
+</body>
+</html>
